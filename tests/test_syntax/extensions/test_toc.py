@@ -203,6 +203,24 @@ class TestTOC(TestCase):
             extensions=[TocExtension(), 'attr_list']
         )
 
+    def testUnlistedHeadingKeepsGeneratedAnchor(self):
+        for attribute in ('data-toc-unlisted', 'data-toc-unlisted="true"'):
+            with self.subTest(attribute=attribute):
+                md = Markdown(extensions=[TocExtension(permalink=True), 'attr_list'])
+                output = md.convert(
+                    f'# Listed\n\n## Advanced {{{attribute}}}\n\n### Detail\n\n## Other'
+                )
+
+                self.assertIn('<h2 id="advanced">Advanced', output)
+                self.assertIn('href="#advanced"', output)
+                self.assertNotIn('data-toc-unlisted', output)
+                self.assertNotIn('href="#advanced"', md.toc)
+                self.assertEqual([token['name'] for token in md.toc_tokens], ['Listed'])
+                self.assertEqual(
+                    [token['name'] for token in md.toc_tokens[0]['children']],
+                    ['Detail', 'Other']
+                )
+
     def testUniqueIds(self):
         self.assertMarkdownRenders(
             self.dedent(

@@ -417,7 +417,11 @@ class TocTreeprocessor(Treeprocessor):
                         # Overwrite name with sanitized value of `data-toc-label`.
                         name = escape_cdata(strip_tags(data_toc_label))
 
-                if int(el.tag[-1]) >= self.toc_top and int(el.tag[-1]) <= self.toc_bottom:
+                unlisted = 'data-toc-unlisted' in el.attrib
+                if unlisted:
+                    del el.attrib['data-toc-unlisted']
+
+                if not unlisted and self.toc_top <= int(el.tag[-1]) <= self.toc_bottom:
                     toc_tokens.append({
                         'level': int(el.tag[-1]),
                         'id': unescape(el.attrib["id"]),

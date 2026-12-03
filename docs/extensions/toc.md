@@ -129,6 +129,19 @@ The value of the `data-toc-label` attribute is sanitized and stripped of any HTM
 tags. However, `toc_tokens` will contain the raw content under
 `data-toc-label`.
 
+### Omitting a Header
+
+Use the [Attribute Lists Extension] to add `data-toc-unlisted` to a heading
+that should be omitted from the table of contents:
+
+```md
+## Advanced details { data-toc-unlisted }
+```
+
+The heading keeps its ID and any configured permalink. The attribute itself
+is removed from the generated HTML.
+
+
 Usage
 -----
 

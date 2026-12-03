@@ -14,6 +14,11 @@ See the [Contributing Guide](contributing.md) for details.
 
 ## Unreleased
 
+### Added
+
+* Add the `data-toc-unlisted` heading attribute for omitting entries from the
+  table of contents (#1178).
+
 ### Fixed
 
 * Fix cubic processing time in the `legacy_attrs` extension for text with many
